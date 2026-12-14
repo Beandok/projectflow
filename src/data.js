@@ -1,3 +1,4 @@
+import {rolloutDemo} from './implementation-demo.js';
 export const STATUSES = ['To Do','In Progress','Blocked','Completed'];
 export const PRIORITIES = ['Low','Medium','High','Urgent'];
 export const PROJECT_STATUSES = ['On Track','At Risk','Off Track','On Hold'];
@@ -34,5 +35,6 @@ const risks=[
 {id:'r2',projectId:'festival',type:'Issue',title:'Security staffing plan awaiting approval',severity:'High',status:'Open',owner:'Alex Rivera',notes:'Escalate for staffing confirmation before event-readiness review.'},
 {id:'r3',projectId:'health',type:'Issue',title:'Clinical requirements approval delayed',severity:'Critical',status:'Open',owner:'Sam Brooks',notes:'Reconfirm approvers and escalate impact on testing start date.'},
 {id:'r4',projectId:'health',type:'Risk',title:'Data mapping errors during migration',severity:'Medium',status:'Monitoring',owner:'Casey Reed',notes:'Run sample migrations and reconciliation checks ahead of UAT.'}];
-return {version:1,projects,tasks,milestones,stakeholders,risks};
+const demo=rolloutDemo();
+return {version:2,projects:[...projects,...demo.projects],tasks:[...tasks,...demo.tasks],milestones:[...milestones,...demo.milestones],stakeholders:[...stakeholders,...demo.stakeholders],risks:[...risks,...demo.risks],readiness:demo.readiness,decisions:demo.decisions,changes:demo.changes};
 }

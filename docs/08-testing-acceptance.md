@@ -24,3 +24,18 @@ Run `npm run build` to perform JavaScript parse checks, Node unit tests and stat
 - [ ] Deploy and verify public link on Vercel
 
 Unchecked items are **not claimed as tested**. No user interviews or UAT participants are invented.
+
+
+## Version 2 verification · 2026-12-14
+
+- `npm run build`: JS syntax checks, 15 automated Node tests and static output generation completed successfully.
+- Domain tests cover: sample-data integrity, go-live rejection/approval logic, transitive requirement and deadline impacts, unchanged baselines, invalid change requests, executive briefing content, legacy-storage migration and existing CRUD behavior.
+- Headless Chromium local interaction test covered: default dashboard, eight readiness gates, evidence editor save, change form calculation, impact table, saving a proposal, live executive brief reflecting the saved change, Markdown download. **Zero page errors.** Screenshots in `assets/readiness.png`, `assets/change-impact.png`, and `assets/executive-brief.png`. Browser testing used a local inline harness because navigation to local HTTP hosts was restricted in the test environment.
+- No claim of multi-browser, accessibility audit, full security test, production healthcare adoption or real clinical sign-off.
+
+### Acceptance criteria
+
+1. A readiness criterion is approved only with `status=Ready` and `approval=Approved`; unresolved critical issues and blocked tasks prevent a positive recommendation.
+2. Change forecasts traverse downstream tasks without modifying the recorded baseline. Date offsets and assumptions are visible, and affected owners/launch exposure appear.
+3. Executive export reflects current recorded data (including open change control) and contains a prominent synthetic-data disclaimer.
+4. Existing demo projects, their tasks, CRUD flows, local backup and resets remain functional; legacy user data is preserved through a v1→v2 migration.
